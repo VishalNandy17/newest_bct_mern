@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Data - Database Records</title>
+</head>
+<body>
+    <h1>All Database Records (JIS.batch1)</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Password</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% users.forEach(user => { %>
+                <tr>
+                    <td><%= user.name %></td>
+                    <td><%= user.age %></td>
+                    <td><%= user.email %></td>
+                    <td><%= user.password %></td>
+                    <td><a href="/delete/<%= user._id %>" onclick="return confirm('Are you sure?')">Delete</a></td>
+                </tr>
+            <% }) %>
+
+        </tbody>
+    </table>
+    <br>
+    <a href="/">Back to Home</a> | <a href="/singin">Add New User</a>
+</body>
+</html>

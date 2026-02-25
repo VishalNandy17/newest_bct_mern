@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Users</title>
+</head>
+<body>
+    <h1>User List (from Database)</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Password</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% for (let user of users) { %>
+            <tr>
+                <td><%= user.name %></td>
+                <td><%= user.age %></td>
+                <td><%= user.email %></td>
+                <td><%= user.password %></td>
+            </tr>
+
+            <% } %>
+        </tbody>
+    </table>
+    <br>
+    <a href="/singin">Sign In (Add New User)</a> | <a href="/getdata">GET DATA (View Table)</a>
+</body>
+
+</html>
